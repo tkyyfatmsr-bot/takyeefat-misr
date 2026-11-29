@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | تكييفات مصر</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>❄️</text></svg>">
+</head>
+<body class="admin-body">
+
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <b>لوحة تحكم تكييفات مصر</b>
+      <div class="admin-user" id="admin-user" hidden>
+        <span id="user-email"></span>
+        <button id="logout-btn" type="button" class="btn btn-outline btn-sm">تسجيل خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <div id="setup-needed" class="card setup-needed" hidden>
+      <h1>الإعدادات مش مكتملة لسه</h1>
+      <p>لوحة التحكم محتاجة بيانات Firebase الأول. افتح ملف <code>assets/js/config.js</code> وحط فيه بيانات مشروع Firebase زي ما مكتوب في <code>README.md</code>، وارفع التعديل على GitHub.</p>
+    </div>
+
+    <div id="login-view" class="login-view">
+      <form id="login-form" class="card login-card">
+        <h1>تسجيل الدخول</h1>
+        <p class="muted">ادخل بإيميلك وباسوردك عشان تدير المنتجات والطلبات.</p>
+        <label>الإيميل
+          <input type="email" name="email" required autocomplete="username" placeholder="example@gmail.com" dir="ltr">
+        </label>
+        <label>الباسورد
+          <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••" dir="ltr">
+        </label>
+        <p id="login-error" class="form-msg err"></p>
+        <button type="submit" class="btn btn-primary btn-lg">دخول</button>
+      </form>
+    </div>
+
+    <div id="dashboard" hidden>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="products" type="button">المنتجات</button>
+        <button class="tab-btn" data-tab="orders" type="button">الطلبات</button>
+      </div>
+
+      <section id="tab-products">
+        <div class="admin-toolbar">
+          <input id="products-search" type="search" placeholder="ابحث بالاسم أو الموديل...">
+          <span id="products-count" class="muted"></span>
+          <button id="add-toggle" type="button" class="btn btn-primary btn-sm">+ إضافة منتج جديد</button>
+        </div>
+
+        <div id="add-panel" hidden>
+        <form id="add-form" class="card add-panel">
+          <h2>منتج جديد</h2>
+          <div class="form-row">
+            <label>اسم المنتج الكامل<input name="title" required placeholder="تكييف شارب اسبليت 1.5 حصان ..."></label>
+            <label>الموديل<input name="model" placeholder="AY-XP12BME" dir="ltr"></label>
+          </div>
+          <div class="form-row">
+            <label>الماركة
+              <select name="brand">
+                <option value="شارب">شارب</option>
+                <option value="تورنيدو">تورنيدو</option>
+                <option value="__other">ماركة تانية...</option>
+              </select>
+            </label>
+            <label>اسم الماركة التانية<input name="brandOther" placeholder="اكتب الماركة"></label>
+          </div>
+          <div class="form-row">
+            <label>القدرة
+              <select name="cap">
+                <option value="1.5">1.5 حصان</option>
+                <option value="2.25">2.25 حصان</option>
+                <option value="3">3 حصان</option>
+                <option value="4">4 حصان</option>
+                <option value="5">5 حصان</option>
+                <option value="">أخرى</option>
+              </select>
+            </label>
+            <label>النوع
+              <select name="typ"><option value="اسبليت">اسبليت</option><option value="داكت">داكت</option><option value="">أخرى</option></select>
+            </label>
+            <label>التشغيل
+              <select name="temp"><option value="بارد وساخن">بارد وساخن</option><option value="بارد فقط">بارد فقط</option><option value="">أخرى</option></select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>السعر بالجنيه (رقم بس)<input name="price" type="number" min="0" step="1" placeholder="31949" dir="ltr"></label>
+            <label>اللون<input name="color" placeholder="أبيض"></label>
+          </div>
+          <label>المميزات (افصل بينها بفاصلة)<input name="feats" placeholder="انفرتر، ديجيتال، بلازما كلاستر"></label>
+          <label>رابط صورة المنتج (اختياري)<input name="photoURL" type="url" placeholder="https://..." dir="ltr"></label>
+          <button type="submit" class="btn btn-primary">إضافة المنتج</button>
+        </form>
+        </div>
+
+        <div class="card table-card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>الصورة</th><th>المنتج</th><th>السعر (ج.م)</th><th>الحالة</th><th></th></tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted">أي تعديل هنا بيظهر على الموقع فور الحفظ. سيب خانة السعر فاضية عشان ترجع لسعر الكتالوج.</p>
+      </section>
+
+      <section id="tab-orders" hidden>
+        <div class="admin-toolbar">
+          <b>أحدث الطلبات</b>
+          <button id="orders-refresh" type="button" class="btn btn-outline btn-sm">تحديث</button>
+        </div>
+        <div id="orders-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <button id="save-btn" type="button" class="btn btn-primary save-btn" hidden>حفظ التعديلات</button>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

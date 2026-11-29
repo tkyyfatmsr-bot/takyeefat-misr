@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تكييفات مصر | تكييفات شارب وتورنيدو بالضمان الرسمي</title>
+  <meta name="description" content="كل موديلات تكييفات شارب وتورنيدو من كتالوج العربي جروب: القدرات والمميزات والأسعار في مكان واحد. ضمان العربي 5 سنين وتركيب احترافي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>❄️</text></svg>">
+</head>
+<body>
+
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 6l-2-2m2 2 2-2M12 18l-2 2m2-2 2 2M6.5 8 4 7m2.5 1L7 5.5M17.5 16 20 17m-2.5-1L17 18.5M17.5 8 20 7m-2.5 1L17 5.5M6.5 16 4 17m2.5-1L7 18.5"/></svg>
+        </span>
+        <span class="logo-text">
+          <b>تكييفات مصر</b>
+          <small>شارب وتورنيدو بالضمان الرسمي</small>
+        </span>
+      </a>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="ابحث بالموديل أو المواصفات... مثال: انفرتر 1.5 حصان" aria-label="بحث في المنتجات">
+      </div>
+      <a class="btn btn-wa header-wa" href="https://wa.me/201129656466?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%8A%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1." target="_blank" rel="noopener">كلمنا واتساب</a>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="أقسام الموقع">
+    <div class="container nav-inner">
+      <a href="#products">المنتجات</a>
+      <a href="#order">اطلب من الموقع</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#warranty">الضمان</a>
+      <a href="#guide">دليل القدرات</a>
+      <a href="#contact">تواصل معانا</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>كل تكييفات شارب وتورنيدو في مكان واحد</h1>
+      <p>اختار اللي يناسب أوضتك من الكتالوج الكامل، وكلمنا نأكدلك سعر النهاردة والتوصيل والتركيب.</p>
+      <div class="hero-chips">
+        <span>ضمان العربي جروب 5 سنين</span>
+        <span>تركيب احترافي</span>
+        <span>أجهزة أصلية</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="products" class="container catalog">
+      <div class="catalog-layout">
+        <aside id="filters" class="filters">
+          <div class="filters-head">
+            <b>الفلاتر</b>
+            <button id="clear-filters" type="button" class="link-btn">مسح الكل</button>
+            <button id="filters-done" type="button" class="btn btn-primary btn-sm filters-done">تم</button>
+          </div>
+          <div id="filters-body"></div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="toolbar">
+            <button id="filters-toggle" type="button" class="btn btn-outline btn-sm filters-toggle">الفلاتر</button>
+            <span id="count" class="toolbar-count"></span>
+            <label class="toolbar-sort">رتب حسب:
+              <select id="sort">
+                <option value="default">الافتراضي</option>
+                <option value="price-asc">السعر: من الأقل للأعلى</option>
+                <option value="price-desc">السعر: من الأعلى للأقل</option>
+              </select>
+            </label>
+          </div>
+          <p id="catalog-loading" class="muted">جاري تحميل المنتجات...</p>
+          <div id="grid" class="grid"></div>
+          <div id="empty" class="empty" hidden>
+            <p>مفيش منتجات مطابقة للفلاتر دي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="container section">
+      <div class="section-head">
+        <h2>اطلب من الموقع</h2>
+        <p>سيب بياناتك والمنتج اللي عجبك وهنكلمك نأكد كل حاجة.</p>
+      </div>
+      <div id="order-root" class="order-root"></div>
+    </section>
+
+    <section id="services" class="container section">
+      <div class="section-head">
+        <h2>خدماتنا: بيع وتركيب وصيانة</h2>
+      </div>
+      <ol class="services-list">
+        <li>بيع أجهزة شارب وتورنيدو أصلية بالضمان الرسمي من العربي جروب</li>
+        <li>تركيب احترافي على أيدي فنيين متخصصين</li>
+        <li>صيانة دورية وخدمة ما بعد البيع</li>
+      </ol>
+      <p class="muted">تفاصيل التوصيل والتركيب وتكلفتهما بتتأكد عند الطلب حسب منطقتك. كلمنا واتساب وهنرد عليك بكل التفاصيل.</p>
+    </section>
+
+    <section id="warranty" class="container section">
+      <div class="section-head">
+        <h2>ضمان العربي جروب 5 سنين</h2>
+        <p>كل الأجهزة اللي بنبيعها عليها ضمان العربي جروب لمدة 5 سنين ضد عيوب الصناعة، والضمان بيبدأ من تاريخ التركيب.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>مدة الضمان</span><b>5 سنين</b></div>
+        <div class="fact"><span>جهة الضمان</span><b>العربي جروب</b></div>
+        <div class="fact"><span>يبدأ من</span><b>تاريخ التركيب</b></div>
+      </div>
+    </section>
+
+    <section id="guide" class="container section">
+      <div class="section-head">
+        <h2>دليل القدرات: اختار المناسبة لمساحتك</h2>
+      </div>
+      <div class="guide-table">
+        <div class="guide-row"><b>1.5 حصان</b><span>حتى 12 متر مربع</span><small>أوضة نوم أو مكتب</small></div>
+        <div class="guide-row"><b>2.25 حصان</b><span>حتى 18 متر مربع</span><small>أوضة كبيرة أو ريسبشن صغير</small></div>
+        <div class="guide-row"><b>3 حصان</b><span>حتى 24 متر مربع</span><small>ريسبشن أو مساحة مفتوحة</small></div>
+        <div class="guide-row"><b>4 حصان</b><span>حتى 30 متر مربع</span><small>مساحات كبيرة</small></div>
+        <div class="guide-row"><b>5 حصان</b><span>حتى 40 متر مربع</span><small>محلات ومساحات واسعة</small></div>
+      </div>
+      <p class="muted">المساحات تقريبية وبتفرق حسب عزل الأوضة وعدد الشبابيك والدور.</p>
+    </section>
+
+    <section id="contact" class="container section">
+      <div class="section-head">
+        <h2>تواصل معانا</h2>
+        <p>ابعتلنا على واتساب <bdi>01129656466</bdi> وهنرد عليك بالأسعار النهائية وتفاصيل التوصيل والتركيب.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-wa btn-lg" href="https://wa.me/201129656466?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%8A%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1." target="_blank" rel="noopener">كلمنا على واتساب</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><b>تكييفات مصر</b> — تبارك اير للتكييف والتبريد</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/catalog.js"></script>
+</body>
+</html>
